@@ -13,6 +13,8 @@ Exec=web
 # Только локально (за Caddy). Для доступа из сети: PublishPort=8095:8080 + правило firewalld
 PublishPort=127.0.0.1:8095:8080
 Volume=%h/trafficlens/data:/data:z
+# Для HTTPS OpenCTI/MISP через Caddy на том же rootless-хосте (пример; адрес проверить в сети Podman):
+# AddHost=opencti.example:169.254.1.2
 EnvironmentFile=%h/.config/trafficlens.env
 HealthCmd=/app/bin/healthcheck.sh
 HealthInterval=60s

@@ -177,4 +177,6 @@ iocs:
 
 Загружаются индикаторы с `pattern_type = stix`, кроме отозванных и просроченных. Из STIX-паттернов извлекаются `ipv4-addr`, `ipv6-addr`, `domain-name`, `hostname`, `url`, `file:hashes.MD5/SHA-1/SHA-256` и JA3.
 
-Если сертификат MISP или OpenCTI выдан внутренним CA (например, FreeIPA), положите CA в `<каталог данных>/config/` и укажите путь в `verify_tls`.
+Если сертификат MISP или OpenCTI выдан внутренним CA (например, FreeIPA или Caddy), положите CA в `<каталог данных>/config/` и укажите путь в `verify_tls`. Проверку TLS отключать не требуется.
+
+Для rootless Podman имя HTTPS-хоста должно разрешаться в адрес шлюза хоста, а не в недоступный из контейнера адрес интерфейса. Например, если `host.containers.internal` разрешается в `169.254.1.2`, в Quadlet добавляется `AddHost=opencti.example:169.254.1.2`. URL при этом остаётся `https://opencti.example`, поэтому HTTP Host и TLS SNI корректны. Адрес шлюза нужно проверять в конкретной сети Podman, а не копировать без проверки.
