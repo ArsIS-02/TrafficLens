@@ -36,15 +36,7 @@
 
 ## Как устроено
 
-```
- PCAP (веб-интерфейс / CLI) ─┐
-                             ├─► очередь ─► Zeek ─► Suricata ─► сверка с IOC ─► report.json + report.html
- trafficlens-capture         │
- (tcpdump, ротация) ─► spool ┘
-                                    ▲
- IOC: свои списки, abuse.ch, MISP, OpenCTI ── обновление по расписанию
- Правила: ET Open (suricata-update) ───────── обновление по расписанию
-```
+![Конвейер анализа TrafficLens](docs/diagram/architecture.png)
 
 Один образ работает в двух режимах:
 - `web`: rootless, веб-интерфейс и анализ;
